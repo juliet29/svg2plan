@@ -41,7 +41,7 @@ Once you have noted where doors and windows are, you can optionally run
 Once all assignments have been made, `/src/svg2plan/cli/scripts/finish.sh <your-svg-file.svg>` will give assignments to all unassigned edges and save the connectivity graph. You can see the results in `/outputs3/case_<your-svg-file>`.
  * `plan.json` will hold dimensions and location of the corrected floor plan in 
  * `graph.json` will hold the assigned connectivity information 
- * `gubsurfaces.json` has information about the doors and windows
+ * `subsurfaces.json` has information about the doors and windows
  * `config.txt` has information about the dimensional scaling used to produce the plan 
  * the `.pkl` files contain intermediate information used in processing. 
   
