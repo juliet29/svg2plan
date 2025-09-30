@@ -27,9 +27,7 @@ class Range:
     max: Decimal
 
     def __post_init__(self):
-        try:
-            assert self.min <= self.max
-        except AssertionError:
+        if not self.min <= self.max:
             raise InvalidRangeException
 
     def __repr__(self) -> str:

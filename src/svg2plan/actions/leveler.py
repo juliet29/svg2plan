@@ -76,11 +76,11 @@ def zero_out_domains(domains: DomainsDict):
 
 
 def level_sides(layout: Layout):
-    domains, _ = layout
+    domains, graphs = layout
     nodes_dict = get_edge_nodes(layout)
 
     new_doms = deepcopy(domains)
     for drn, nodes in nodes_dict.items():
         new_doms = smooth_edge(nodes, drn, new_doms)
 
-    return zero_out_domains(new_doms)
+    return zero_out_domains(new_doms), graphs

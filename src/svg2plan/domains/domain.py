@@ -172,13 +172,21 @@ def recreate_domain_dict_from_json(res: list[DomainJson]):
     return {i["name"]: recreate_domain(i) for i in res}
 
 
-def get_domains_extents(domains: list[Domain]):
+def get_domains_extents(domains: list[Domain], BUFFER=Decimal(0.10)):
     def get_values(ax, side):
         return [i[ax][side] for i in domains]
 
+    
     x_min = min(get_values("x", "min"))
     x_max = max(get_values("x", "max"))
     y_min = min(get_values("y", "min"))
-    y_max = max(get_values("y", "min"))
+    y_max = max(get_values("y", "max"))
+
+    x_buffer = (x_max - x_min)*BUFFER
+    y_buffer = (y_max - y_min)*BUFFER
+    x_min-=x_buffer
+    x_max+=x_buffer
+    y_min-=y_buffer
+    y_max+=y_buffer
 
     return Domain.create_domain([x_min, x_max, y_min, y_max])

@@ -11,6 +11,7 @@ from .helpers import (
     get_layout,
     get_output_path,
     remove_files,
+    write_graph,
     write_plan,
 )
 from ..helpers.save import create_plan
@@ -48,11 +49,13 @@ def clean_up_domains(svg_name: SVGNameInput):
     except Exception as e:
         error_print(e)
 
-    new_doms = level_sides(fl.bl.layout)
+    new_doms, (Gx, Gy) = level_sides(fl.bl.layout)
 
     plot_general(new_doms)
 
-    write_plan(svg_name, create_plan(new_doms))
+    write_plan(svg_name, create_plan(new_doms), "post_plan.json")
+    write_graph(svg_name, Gx, "post_gx.json")
+    write_graph(svg_name, Gy, "post_gy.json")
 
 
 def copy_to_plan2eplus(

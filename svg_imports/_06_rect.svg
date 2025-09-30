@@ -1,0 +1,14 @@
+<svg width="1023" height="842" viewBox="0 0 1023 842" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="1023" height="842" fill="#F5F5F5"/>
+<g id="Slide 16:9 - 8">
+<rect width="1920" height="1080" transform="translate(-197 -80)" fill="white"/>
+<g id="_06_rect">
+<rect id="mid" x="656.999" y="406.501" width="323" height="406" transform="rotate(180 656.999 406.501)" fill="#2AD5D3"/>
+<rect id="mid_2" x="1023" y="407" width="323" height="406" transform="rotate(180 1023 407)" fill="#2AD5D3"/>
+<rect id="mid_3" x="657.001" y="842" width="323" height="406" transform="rotate(180 657.001 842)" fill="#2AD5D3"/>
+<rect id="mid_4" x="1023" y="842" width="323" height="406" transform="rotate(180 1023 842)" fill="#2AD5D3"/>
+<rect id="east" x="323.001" y="842" width="323" height="406" transform="rotate(180 323.001 842)" fill="#2AD5D3"/>
+<rect id="west" x="324.001" y="406.501" width="323" height="406" transform="rotate(180 324.001 406.501)" fill="#BE2F2F"/>
+</g>
+</g>
+</svg>

@@ -9,7 +9,7 @@ from svg2plan.cli.helpers import remove_files
 from svg2plan.helpers.utils import get_curr_datetime
 
 from ..constants import BASE_PATH, INIT_PX_LEN, INIT_WORLD_LEN
-from ..helpers.save import write_pickle
+from ..helpers.save import create_plan, write_pickle
 from ..placement.attract import adjust_domains
 from ..svg_reader import SVGReader
 from .edge_helpers import init_edge_details
@@ -18,6 +18,8 @@ from .helpers import (
     error_print,
     get_svg_path,
     get_output_path,
+    write_graph,
+    write_plan,
 )
 from .subsurface_helpers import DimInput, create_dimension
 
@@ -77,5 +79,11 @@ def init(
     # save temp data, layout + edges
     write_pickle(obj=layout, path=(output_path / "layout.pkl"))
     write_pickle(obj=edge_details, path=(output_path / "edges.pkl"))
+
+    # save persistent data -> layout = plans, graphx, graphy
+    plan, (Gx, Gy) = layout
+    write_plan(svg_name, create_plan(plan), "pre_plan.json")
+    write_graph(svg_name, Gx, "gx.json")
+    write_graph(svg_name, Gy, "gy.json")
 
     rprint(f"Saved files in `{output_path}`")

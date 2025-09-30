@@ -6,7 +6,7 @@ from .helpers import (
     error_print,
     get_edge_details,
     get_subsurfaces,
-    write_connectivity_graph,
+    write_graph,
     write_edges,
 )
 
@@ -40,4 +40,4 @@ def save_connectivity_graph(case_name: SVGNameInput):
             u, v = e.edge
             Gconn.add_edge(u, v, details={"external": e.external, "id": e.detail})
 
-    write_connectivity_graph(case_name, Gconn)
+    write_graph(case_name, Gconn)
