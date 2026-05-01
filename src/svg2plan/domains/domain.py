@@ -10,6 +10,18 @@ from ..helpers.utils import keys_from_value, tuple_to_decimal
 
 AxisNames = Literal["x", "y", "x", "y"]
 
+@dataclass(frozen=True)
+class Coord:
+    x: float
+    y: float
+
+    def __getitem__(self, i):
+        return (self.x, self.y)[i]
+
+    @property
+    def as_tuple(self):
+        return (self.x, self.y)
+
 
 @dataclass
 class Coordinate:
@@ -32,6 +44,10 @@ class Domain:
 
     def __getitem__(self, i):
         return getattr(self, i)
+
+    @property
+    def centroid(self):
+        return Coord(float(self.x.midpoint), float(self.y.midpoint))
 
     @property
     def area(self):
@@ -176,17 +192,18 @@ def get_domains_extents(domains: list[Domain], BUFFER=Decimal(0.10)):
     def get_values(ax, side):
         return [i[ax][side] for i in domains]
 
-    
     x_min = min(get_values("x", "min"))
     x_max = max(get_values("x", "max"))
     y_min = min(get_values("y", "min"))
     y_max = max(get_values("y", "max"))
 
-    x_buffer = (x_max - x_min)*BUFFER
-    y_buffer = (y_max - y_min)*BUFFER
-    x_min-=x_buffer
-    x_max+=x_buffer
-    y_min-=y_buffer
-    y_max+=y_buffer
+    x_buffer = (x_max - x_min) * BUFFER
+    y_buffer = (y_max - y_min) * BUFFER
+    x_min -= x_buffer
+    x_max += x_buffer
+    y_min -= y_buffer
+    y_max += y_buffer
 
     return Domain.create_domain([x_min, x_max, y_min, y_max])
+
+

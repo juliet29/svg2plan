@@ -35,6 +35,10 @@ class Range:
 
     def __getitem__(self, i):
         return getattr(self, i)
+    
+    @property
+    def midpoint(self):
+        return (self.min + self.max) / 2
 
     @property
     def size(self):
@@ -48,6 +52,10 @@ class Range:
     @property
     def as_list(self):
         return [self.min, self.max]
+    
+    @property
+    def as_float_list(self):
+        return (float(self.min), float(self.max))
 
     def is_intersecting_shapely(self, other):
         are_related = not self.line_string.disjoint(other.line_string)

@@ -1,0 +1,117 @@
+from random import triangular, randint, seed, choice
+import shapely
+from ..domains.domain import Domain, Coordinate
+from ..helpers.shapely import domains_to_shape
+from ..helpers.utils import float_to_decimal, tuple_to_decimal
+
+
+
+
+def pick_n_domains(lims=(3, 5)) -> int:
+    return randint(*lims)
+
+
+def pick_float(lims: tuple):
+    start, end = lims
+    return float_to_decimal(triangular(start, end, start))
+
+
+def pick_dimension(lims=(1, 8)):
+    return pick_float(lims)
+
+
+def pick_distance(lims=(0, 1)):
+    return pick_float(lims)
+
+
+def pick_delta():
+    return randint(0, 2)
+
+
+def calculate_bounds(domains: list[Domain], ix):
+    union = shapely.unary_union(domains_to_shape(domains))
+    x_min, y_min, x_max, y_max = shapely.concave_hull(union).bounds
+    return Domain.create_domain([x_min, x_max, y_min, y_max], ix)
+
+
+def pick_position(domains: list[Domain], ix):
+    last = calculate_bounds(domains, ix)
+    print(last)
+    delta = pick_delta()
+    match delta:
+        case 0:  # x
+            new_x = last.x.max + pick_distance()
+            new_y = choice((last.y.min + pick_distance(), last.y.min - pick_distance()))
+        case 1:  # y
+            new_x = choice((last.x.min + pick_distance(), last.x.min - pick_distance()))
+            new_y = last.y.max + pick_distance()
+        case 2:  # both
+            new_x = last.x.max + pick_distance()
+            new_y = last.x.max + pick_distance()
+
+    return Coordinate(new_x, new_y)
+    # shape = domains_to_shape(domains)
+    # convex_ext = shapely.get_exterior_ring(shape)
+
+
+def create_ext(domains: list[Domain]):
+    uni = shapely.unary_union(domains_to_shape(domains))
+    ext = (
+        shapely.concave_hull(uni)
+        .buffer(3, cap_style="flat", join_style="bevel", quad_segs=1)
+        .exterior
+    )
+    return ext
+
+
+def pick_position2(domains: list[Domain], ix):
+    ext = create_ext(domains)
+    dist = ext.length / randint(2, 8)
+    res = (list(ext.interpolate(dist).coords))[0]
+    x, y = tuple_to_decimal(*res)
+    return Coordinate(x, y)
+
+
+def generate_domains(n_domains=None, SEED=1):
+    seed(SEED)
+    domains: list[Domain] = []
+    if not n_domains:
+        n_domains = pick_n_domains()
+
+    def create_new_domain(ix):
+        # print(ix)
+        if ix == 0:
+            coord = Coordinate.create_coordinate(0, 0)
+        else:
+            coord = pick_position(domains, ix)
+
+        x_size = pick_dimension()
+        y_size = pick_dimension()
+
+        new_domain = Domain.create_domain_from_coordinate(
+            coord, x_size, y_size, str(ix)
+        )
+
+        return new_domain
+
+    for ix in range(n_domains):
+        domains.append(create_new_domain(ix))
+
+    return domains
+
+
+def create_domain_dict(domains: list[Domain]):
+    return {i.name: i for i in domains}
+
+
+def create_domain_list(domains: dict[str, Domain]):
+    return list(domains.values())
+
+    # try:
+    #     new_doms = level_sides(fl.bl.layout)
+    #     return plot_domains(create_domain_list(new_doms)).show()
+    # except InvalidRangeException:
+    #     print("Couldnt level sides.. ")
+    # return # fl.bl.layout.domains)
+
+
